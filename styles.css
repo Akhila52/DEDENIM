@@ -8,7 +8,7 @@
   --line: #dfd9ce;
   --rust: #a83123;
 }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-block-start: 5rem; }
 body { margin: 0; background: var(--cream); color: var(--ink); font: 1rem/1.6 "Segoe UI", Arial, sans-serif; }
 img { display: block; width: 100%; height: auto; object-fit: cover; }
 a { color: inherit; text-underline-offset: .25em; }
@@ -22,7 +22,7 @@ h3 { font-size: clamp(1.23rem, 2.2vw, 1.75rem); }
 .section { padding-block: clamp(2.6rem, 6vw, 6rem); }
 .skip { position: fixed; z-index: 3; inset: .5rem auto auto .5rem; padding: .5rem 1rem; background: white; transform: translateY(-150%); }
 .skip:focus { transform: none; }
-.header { background: #fff; border-bottom: 1px solid var(--line); }
+.header { position: sticky; inset-block-start: 0; z-index: 2; background: #fff; border-bottom: 1px solid var(--line); }
 .brand { display: inline-flex; align-items: center; gap: .22em; width: max-content; font-weight: 900; font-size: 1.55rem; line-height: 1; letter-spacing: -.05em; text-decoration: none; white-space: nowrap; }
 .brand span { font-weight: 850; letter-spacing: -.02em; }
 .brand::after { content: ""; width: .28em; height: .28em; align-self: end; margin: 0 0 .1em -.1em; background: var(--rust); }
@@ -125,6 +125,8 @@ footer { background: #eae1d3; }
 @media (max-width: 991.98px) {
   .hero .primary { flex-basis: 100%; }
   .hero .actions > :not(.primary) { flex: 1 1 7rem; justify-content: center; }
+  .header:has(.menu-toggle[hidden]) { position: static; }
+  .header-menu.show { max-height: calc(100dvh - 5rem); overflow-y: auto; }
   .header-menu .navbar-nav { padding-block: .2rem .45rem; }
   .navbar .nav-link { padding-inline: .65rem; border-top: 1px solid var(--line); }
 }
